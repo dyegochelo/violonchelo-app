@@ -20,14 +20,17 @@
     main { width: min(100%, 440px); text-align: center; }
     .logo { width: 124px; height: 124px; object-fit: cover; border-radius: 26px; box-shadow: 0 14px 42px #0008; }
     h1 { font-size: clamp(25px, 7vw, 32px); line-height: 1.15; margin: 22px 0 8px; }
-    .sub { color: #c3cbd0; line-height: 1.5; margin: 0 auto 24px; max-width: 340px; }
+    .sub { color: #c3cbd0; line-height: 1.5; margin: 0 auto 20px; max-width: 340px; }
+    .notice { text-align: left; background: #3a2c20; border: 1px solid #e7c58d; border-radius: 16px; padding: 15px 16px; margin: 18px 0; color: #fff3d4; font-size: 14px; line-height: 1.5; }
+    .notice strong { color: #f5d79e; }
     .steps { text-align: left; background: #132d3b; border: 1px solid #b78a4b80; border-radius: 18px; padding: 18px; margin: 18px 0; }
     .steps h2 { font-size: 17px; margin: 0 0 10px; color: #f0cc85; }
-    .steps p { color: #d3d9dc; margin: 8px 0; line-height: 1.45; font-size: 14px; }
+    .steps p { color: #d3d9dc; margin: 10px 0; line-height: 1.48; font-size: 14px; }
     .steps strong { color: #fff3d4; }
     button, .open { width: 100%; display: block; border: 0; padding: 15px 20px; border-radius: 14px; background: linear-gradient(135deg,#e7c58d,#b98748); color: #17232a; text-decoration: none; font-weight: 750; font-size: 16px; }
     button { display: none; margin-bottom: 12px; }
-    .open { background: transparent; color: #f0cc85; border: 1px solid #b78a4b80; margin-top: 12px; }
+    .open { margin-top: 16px; }
+    .after { color: #c3cbd0; font-size: 13px; line-height: 1.5; margin: 12px auto 0; max-width: 350px; }
     .foot { color: #93a2ab; font-size: 12px; margin-top: 18px; }
   </style>
 </head>
@@ -37,15 +40,20 @@
     <h1>Una aplicación para violonchelistas</h1>
     <p class="sub">Retos, práctica y progreso musical. Instálala en tu móvil para tenerla siempre a mano.</p>
 
+    <div class="notice"><strong>¡Importante! Instálala antes de abrir el reto.</strong><br>
+      Primero sigue los pasos de abajo para añadir la aplicación a la pantalla de inicio. No pulses todavía «Abrir el reto ahora»: si entras antes, el móvil puede guardar una simple página web en lugar de la aplicación.
+    </div>
+
     <button id="installButton" type="button">Instalar aplicación</button>
 
     <section class="steps">
-      <h2>¿Cómo instalarla?</h2>
-      <p><strong>iPhone:</strong> abre este enlace en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</p>
-      <p><strong>Android:</strong> abre este enlace en Chrome, pulsa los tres puntos y elige «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
+      <h2>1. Añádela a la pantalla de inicio</h2>
+      <p><strong>iPhone:</strong> abre este enlace en <strong>Safari</strong>, pulsa el botón Compartir y elige «Añadir a pantalla de inicio». Después, confirma con «Añadir».</p>
+      <p><strong>Android:</strong> abre este enlace en <strong>Chrome</strong>, pulsa los tres puntos y elige «Instalar aplicación» o «Añadir a pantalla de inicio». Confirma la instalación.</p>
     </section>
 
-    <a class="open" href="https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec">Abrir el reto ahora</a>
+    <a class="open" href="https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec">2. Abrir el reto ahora</a>
+    <p class="after">Cuando ya esté instalada, puedes abrir el reto. Para las próximas veces, entra directamente desde el icono de Violonchelo que habrá aparecido en la pantalla de tu móvil.</p>
     <p class="foot">La aplicación y sus datos siguen gestionados por Google. La instalación es gratuita.</p>
   </main>
 
