@@ -1,4 +1,4 @@
-const CACHE = "violonchelo-shell-v5";
+const CACHE = "violonchelo-shell-v6";
 const FILES = [
   "/violonchelo-app/",
   "/violonchelo-app/index.html",
@@ -6,6 +6,7 @@ const FILES = [
   "/violonchelo-app/apple-touch-icon.png",
   "/violonchelo-app/favicon-32.png",
   "/violonchelo-app/icon-192.png",
+  "/violonchelo-app/icon-512.png",
   "/violonchelo-app/icon-512.svg"
 ];
 self.addEventListener("install", event => {
