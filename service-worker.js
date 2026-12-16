@@ -1,4 +1,4 @@
-const CACHE = "violonchelo-shell-v6";
+const CACHE = "violonchelo-shell-v7";
 const FILES = [
   "/violonchelo-app/",
   "/violonchelo-app/index.html",
