@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#102b3b">
-  <meta name="description" content="Una aplicación para violonchelistas. Retos, práctica y progreso musical.">
+  <meta name="theme-color" content="#0b2632">
+  <meta name="application-name" content="Violonchelo">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Violonchelo">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=3">
-  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=3">
-  <link rel="manifest" href="./manifest.webmanifest?v=3">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Una aplicación para violonchelistas. Retos, práctica y progreso musical.">
+
+  <link rel="apple-touch-icon" href="/violonchelo-app/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/violonchelo-app/favicon-32.png">
+  <link rel="manifest" href="/violonchelo-app/manifest.webmanifest">
+
   <title>Una aplicación para violonchelistas</title>
   <style>
     * { box-sizing: border-box; }
@@ -26,7 +29,7 @@
 </head>
 <body>
   <main>
-    <img class="logo" src="./icons/icon-192.png" alt="Símbolo dorado de clave de fa">
+    <img class="logo" src="/violonchelo-app/icon-192.png" alt="Símbolo dorado de clave de fa">
     <h1>Una aplicación para violonchelistas</h1>
     <p>Retos, práctica y progreso musical.</p>
     <a href="https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec" target="_blank" rel="noopener">Entrar en el desafío</a>
@@ -34,7 +37,7 @@
   </main>
   <script>
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=3").catch(() => {}));
+      window.addEventListener("load", () => navigator.serviceWorker.register("/violonchelo-app/service-worker.js?v=4").catch(() => {}));
     }
   </script>
 </body>

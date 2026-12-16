@@ -1,12 +1,12 @@
-const CACHE = "violonchelo-shell-v3";
+const CACHE = "violonchelo-shell-v4";
 const FILES = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.svg",
-  "./icons/apple-touch-icon.png",
-  "./icons/favicon-32.png"
+  "/violonchelo-app/",
+  "/violonchelo-app/index.html",
+  "/violonchelo-app/manifest.webmanifest",
+  "/violonchelo-app/apple-touch-icon.png",
+  "/violonchelo-app/favicon-32.png",
+  "/violonchelo-app/icon-192.png",
+  "/violonchelo-app/icon-512.svg"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
@@ -16,7 +16,7 @@ self.addEventListener("activate", event => {
 });
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
-  if (url.origin === self.location.origin) {
+  if (url.origin === self.location.origin && url.pathname.startsWith("/violonchelo-app/")) {
     event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
   }
 });

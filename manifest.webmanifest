@@ -1,21 +1,22 @@
 {
+  "id": "/violonchelo-app/",
   "name": "Una aplicación para violonchelistas",
   "short_name": "Violonchelo",
   "description": "Retos, práctica y progreso musical.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/violonchelo-app/",
+  "scope": "/violonchelo-app/",
   "display": "standalone",
   "background_color": "#0b1c28",
-  "theme_color": "#102b3b",
+  "theme_color": "#0b2632",
   "icons": [
     {
-      "src": "./icons/icon-192.png?v=3",
+      "src": "/violonchelo-app/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./icons/icon-512.svg?v=3",
+      "src": "/violonchelo-app/icon-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
