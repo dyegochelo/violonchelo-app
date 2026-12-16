@@ -8,38 +8,34 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Violonchelo">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="Una aplicación para violonchelistas. Retos, práctica y progreso musical.">
-
+  <meta http-equiv="refresh" content="0;url=https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec">
   <link rel="apple-touch-icon" sizes="180x180" href="https://dyegochelo.github.io/violonchelo-app/apple-touch-icon.png?v=7">
-  <link rel="icon" type="image/png" sizes="192x192" href="https://dyegochelo.github.io/violonchelo-app/icon-192.png?v=6">
-  <link rel="icon" type="image/png" sizes="32x32" href="https://dyegochelo.github.io/violonchelo-app/favicon-32.png?v=7">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://dyegochelo.github.io/violonchelo-app/icon-192.png?v=7">
   <link rel="manifest" href="https://dyegochelo.github.io/violonchelo-app/manifest.webmanifest?v=7">
-
-  <title>Una aplicación para violonchelistas</title>
+  <title>Abriendo el desafío de violonchelo…</title>
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; background: #0b1c28; }
-    body { min-height: 100svh; display: grid; place-items: center; padding: 28px 20px; color: #f5efe5; font-family: system-ui, -apple-system, sans-serif; }
-    main { width: min(100%, 430px); text-align: center; }
-    .logo { width: 144px; height: 144px; object-fit: cover; border-radius: 28px; box-shadow: 0 14px 42px #0008; }
-    h1 { font-size: clamp(25px, 7vw, 34px); line-height: 1.15; margin: 26px 0 10px; font-weight: 650; }
-    p { color: #c3cbd0; line-height: 1.55; margin: 0 auto 28px; max-width: 330px; }
-    a { display: block; padding: 16px 22px; border-radius: 14px; background: linear-gradient(135deg,#e7c58d,#b98748); color: #17232a; text-decoration: none; font-weight: 750; font-size: 17px; box-shadow: 0 8px 24px #0005; }
-    small { display: block; color: #93a2ab; margin-top: 20px; font-size: 12px; }
+    body { min-height: 100svh; display: grid; place-items: center; padding: 28px 20px; color: #f5efe5; font-family: system-ui, -apple-system, sans-serif; text-align: center; }
+    main { width: min(100%, 430px); }
+    img { width: 112px; height: 112px; object-fit: cover; border-radius: 24px; }
+    h1 { font-size: 23px; margin: 22px 0 8px; }
+    p { color: #c3cbd0; line-height: 1.5; margin: 0 0 22px; }
+    a { color: #f0cc85; font-weight: 700; }
   </style>
 </head>
 <body>
   <main>
-    <img class="logo" src="/violonchelo-app/icon-192.png" alt="Símbolo dorado de clave de fa">
-    <h1>Una aplicación para violonchelistas</h1>
-    <p>Retos, práctica y progreso musical.</p>
-    <a href="https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec" target="_blank" rel="noopener">Entrar en el desafío</a>
-    <small>El reto y todos sus datos siguen alojados en Google.</small>
+    <img src="/violonchelo-app/icon-192.png" alt="">
+    <h1>Abriendo el desafío…</h1>
+    <p>Un momento, estamos entrando en la aplicación.</p>
+    <a href="https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec">Pulsa aquí si no se abre automáticamente</a>
   </main>
   <script>
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("/violonchelo-app/service-worker.js?v=7").catch(() => {}));
+      navigator.serviceWorker.register("/violonchelo-app/service-worker.js?v=8").catch(() => {});
     }
+    window.location.replace("https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec");
   </script>
 </body>
 </html>
