@@ -1,4 +1,4 @@
-const CACHE = "violonchelo-shell-v10";
+const CACHE = "violonchelo-shell-v11";
 const ROOT = "/violonchelo-app/";
 const FILES = [
   ROOT,
@@ -36,9 +36,22 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(ROOT)) return;
 
-  // If an older installation still opens the site root, take it straight to the challenge.
+  // Legacy home-screen links go directly to the challenge.
   if (request.mode === "navigate" && url.pathname === ROOT) {
     event.respondWith(Response.redirect("https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec", 302));
+    return;
+  }
+
+  // Keep the installation guide fresh; when opened as an installed app its
+  // early script immediately redirects to the challenge without showing the guide.
+  if (request.mode === "navigate" && url.pathname === ROOT + "instalar/") {
+    event.respondWith(
+      fetch(request).then(response => {
+        const copy = response.clone();
+        caches.open(CACHE).then(cache => cache.put(request, copy));
+        return response;
+      }).catch(() => caches.match(request))
+    );
     return;
   }
 

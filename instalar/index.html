@@ -33,6 +33,19 @@
     .after { color: #c3cbd0; font-size: 13px; line-height: 1.5; margin: 12px auto 0; max-width: 350px; }
     .foot { color: #93a2ab; font-size: 12px; margin-top: 18px; }
   </style>
+  <script>
+    // Al abrir desde el icono instalado, saltar directamente al reto antes de mostrar la guía.
+    (function () {
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        navigator.standalone === true;
+
+      if (isStandalone) {
+        window.location.replace("https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec");
+      }
+    })();
+  </script>
 </head>
 <body>
   <main>
@@ -59,16 +72,6 @@
 
   <script>
     const challengeUrl = "https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec";
-    const isStandalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      window.matchMedia("(display-mode: fullscreen)").matches ||
-      navigator.standalone === true;
-
-    // Cuando se abre desde el icono instalado, entrar directamente al reto.
-    if (isStandalone) {
-      window.location.replace(challengeUrl);
-    }
-
     let deferredPrompt = null;
     const installButton = document.getElementById("installButton");
 
@@ -87,7 +90,7 @@
     });
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("../service-worker.js?v=10").catch(() => {});
+      navigator.serviceWorker.register("../service-worker.js?v=11").catch(() => {});
     }
   </script>
 </body>
