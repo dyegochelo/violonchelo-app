@@ -3,7 +3,7 @@
   "name": "Una aplicación para violonchelistas",
   "short_name": "Violonchelo",
   "description": "Retos, práctica y progreso musical.",
-  "start_url": "/violonchelo-app/",
+  "start_url": "/violonchelo-app/instalar/",
   "scope": "/violonchelo-app/",
   "display": "standalone",
   "background_color": "#0b1c28",

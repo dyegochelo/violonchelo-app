@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2632">
+  <meta name="application-name" content="Violonchelo">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Violonchelo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Instala Una aplicación para violonchelistas en tu móvil.">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=8">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=8">
+  <link rel="manifest" href="../manifest.webmanifest?v=8">
+  <title>Instala Violonchelo</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #0b1c28; }
+    body { min-height: 100svh; padding: 28px 20px; color: #f5efe5; font-family: system-ui, -apple-system, sans-serif; display: grid; place-items: center; }
+    main { width: min(100%, 440px); text-align: center; }
+    .logo { width: 124px; height: 124px; object-fit: cover; border-radius: 26px; box-shadow: 0 14px 42px #0008; }
+    h1 { font-size: clamp(25px, 7vw, 32px); line-height: 1.15; margin: 22px 0 8px; }
+    .sub { color: #c3cbd0; line-height: 1.5; margin: 0 auto 24px; max-width: 340px; }
+    .steps { text-align: left; background: #132d3b; border: 1px solid #b78a4b80; border-radius: 18px; padding: 18px; margin: 18px 0; }
+    .steps h2 { font-size: 17px; margin: 0 0 10px; color: #f0cc85; }
+    .steps p { color: #d3d9dc; margin: 8px 0; line-height: 1.45; font-size: 14px; }
+    .steps strong { color: #fff3d4; }
+    button, .open { width: 100%; display: block; border: 0; padding: 15px 20px; border-radius: 14px; background: linear-gradient(135deg,#e7c58d,#b98748); color: #17232a; text-decoration: none; font-weight: 750; font-size: 16px; }
+    button { display: none; margin-bottom: 12px; }
+    .open { background: transparent; color: #f0cc85; border: 1px solid #b78a4b80; margin-top: 12px; }
+    .foot { color: #93a2ab; font-size: 12px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="../icon-192.png" alt="Clave de fa dorada">
+    <h1>Una aplicación para violonchelistas</h1>
+    <p class="sub">Retos, práctica y progreso musical. Instálala en tu móvil para tenerla siempre a mano.</p>
+
+    <button id="installButton" type="button">Instalar aplicación</button>
+
+    <section class="steps">
+      <h2>¿Cómo instalarla?</h2>
+      <p><strong>iPhone:</strong> abre este enlace en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</p>
+      <p><strong>Android:</strong> abre este enlace en Chrome, pulsa los tres puntos y elige «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
+    </section>
+
+    <a class="open" href="https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec">Abrir el reto ahora</a>
+    <p class="foot">La aplicación y sus datos siguen gestionados por Google. La instalación es gratuita.</p>
+  </main>
+
+  <script>
+    const challengeUrl = "https://script.google.com/a/macros/g.educaand.es/s/AKfycbw-3_HpQ-tv5N2IiNbNqtNvBjDDO9uvvc_uMRm__6R9z-JFFt1smvfjPZTltT8ozP5ifg/exec";
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      navigator.standalone === true;
+
+    // Cuando se abre desde el icono instalado, entrar directamente al reto.
+    if (isStandalone) {
+      window.location.replace(challengeUrl);
+    }
+
+    let deferredPrompt = null;
+    const installButton = document.getElementById("installButton");
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installButton.style.display = "block";
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installButton.style.display = "none";
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("../service-worker.js?v=10").catch(() => {});
+    }
+  </script>
+</body>
+</html>
